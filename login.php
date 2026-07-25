@@ -2,7 +2,7 @@
 
 // Se inicia la sesion para guardar el usuario como variable de sesion
 session_start();
-include "./conexion.php";
+include "./App/conexion.php";
 
 $username = $_POST["username"];
 $password = $_POST["password"];
@@ -31,7 +31,7 @@ if ($usuario && password_verify($password, $usuario["contrasena"])) {
     $_SESSION["usuario"] = $usuario["usuario"];
 
     // Lo saca
-    header("Location: ./Dashboard/Dashboard.html");
+    header("Location: ./App/Dashboard/Dashboard.html");
     exit;
 
 } else {

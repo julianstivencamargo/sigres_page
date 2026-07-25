@@ -12,13 +12,13 @@ El sistema está pensado para ser utilizado por instructores que necesitan visua
 
 La estructura del repositorio está organizada por módulos y vistas principales:
 
-- Dashboard/ : contiene la interfaz principal del panel de control.
-- Ajustes/ : contiene la vista de configuración y perfil del sistema.
-- Registrar_Aprendices/ : corresponde al módulo para registrar aprendices.
-- Configurar_Sesion/ : incluye la vista para configurar una sesión activa.
-- Aparte/bootstrap-5.3.8-dist/ : almacena la biblioteca Bootstrap 5.3.8 utilizada localmente.
-- Aparte/Documentacion/ : reúne archivos de documentación técnica y de alcance del proyecto.
-- Aparte/Prototipo/ : conserva una versión preliminar o prototipo del sistema.
+- App/Dashboard/ : contiene la interfaz principal del panel de control.
+- App/Ajustes/ : contiene la vista de configuración y perfil del sistema.
+- App/Registrar_Aprendices/ : corresponde al módulo para registrar aprendices.
+- App/Configurar_Sesion/ : incluye la vista para configurar una sesión activa.
+- App/Aparte/bootstrap-5.3.8-dist/ : almacena la biblioteca Bootstrap 5.3.8 utilizada localmente.
+- App/Aparte/Documentacion/ : reúne archivos de documentación técnica y de alcance del proyecto.
+- App/Aparte/Prototipo/ : conserva una versión preliminar o prototipo del sistema.
 
 ---
 
