@@ -58,6 +58,7 @@ Desde este documento se puede acceder a las secciones clave del proyecto: MoSCoW
 - Integración con base de datos MySQL mediante `conexion.php`.
 - Páginas PHP para la gestión de sesión NFC.
 - Documentos de avance, configuración, estructura, pruebas, restricciones y sistema.
+- Inventario de datos de entrada y salida del flujo de login, sesión y asistencia NFC en `App/Aparte/Documentacion/Inventario.md`.
 
 ---
 
