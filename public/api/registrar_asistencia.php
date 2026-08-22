@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 session_start();
-require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/../../src/core/conexion.php';
 
 $response = [
     'success' => false,

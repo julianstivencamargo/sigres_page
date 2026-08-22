@@ -4,43 +4,53 @@ Control de inventario mediante ingenieria inversa de lo que se lleva hasta el mo
 
 ------------------------------------------------------------------------------------
 
-### Organizacion de carpetas 
+### Organizacion de carpetas
 
-Quedaron 5 carpetas con los siguiente nombres en orden:
+La estructura actual separa el codigo publico (servido por Apache) del codigo
+interno y los recursos:
 
- 1. Ajustes
-    - Ajustes.html
-    - Cerrar_sesion.php
-    - style.css
- 2. Aparte
-    1. Documentacion
-    2. Prototipo
-    3. booststrap-5.3.8.dist
- 3. Configuracion_Sesion
-    1. Sesion_Activa
-        - Resumen.html
-        - Sesion.php
-        - style.css 
-    - Configurar.php
-    - Crear_Sesion.php
-    - style.css
- 4. Dashboard
-    - Dashboard.html 
-    - style.css
- 5. Resgistrar_Aprendices
-    - Registrar.html
-    - style.css
-
-Por fuera de las 5 carpetas quedaron los siguientes 8 archivos:
-
-1. README.md
-2. conexion.php
-3. index.php
-4. login.php
-5. Obtener_Aprendices.php
-6. registrar_asistencia.php
-7. style.css
-8. terminar_sesion.php
+```
+NFC/
+1. public/           (documentroot de Apache)
+    1. Dashboard
+        - Dashboard.html
+    2. Configurar_Sesion
+        1. Sesion_Activa
+            - Sesion.php
+            - Resumen.html
+        - Configurar.php
+    3. Ajustes
+        - Ajustes.html
+    4. Registrar_Aprendices
+        - Registrar.html
+    5. prototipo
+        - index.html
+    6. api
+        - registrar_asistencia.php
+        - obtener_aprendices.php
+        - terminar_sesion.php
+        - crear_sesion.php
+        - cerrar_sesion.php
+    7. assets
+        1. css
+            - login.css, dashboard.css, configurar.css, sesion.css, ajustes.css
+        2. vendor
+            1. bootstrap
+    - index.php
+    - login.php
+2. src/
+    1. core
+        - conexion.php
+3. config/
+    - database.php
+    - database.example.php
+4. db/
+    - schema.sql
+5. docs/
+    - Documentacion.md, Avances.md, Pruebas.md, Restricciones.md, Inventario.md, image.png
+    - Desing Thinking/
+    - Moscow/
+```
 
 
 ![alt text](image.png)

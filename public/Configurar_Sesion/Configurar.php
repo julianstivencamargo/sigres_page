@@ -3,7 +3,7 @@
 // Se adapta el formulario para cargar datos desde MySQL usando mysqli,
 // manteniendo intacto el diseño visual y la estructura del frontend.
 session_start();
-require_once '../conexion.php';
+require_once __DIR__ . '/../../src/core/conexion.php';
 
 // Carga dinámica de fichas desde la tabla ficha.
 // El texto visible se muestra como: nombre_programa - id_ficha (jornada).
@@ -44,8 +44,8 @@ $conexion->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asistencia</title>
 
-    <link rel="stylesheet" href="./style.css"></link>
-    <link rel="stylesheet" href="../Aparte/bootstrap-5.3.8-dist/css/bootstrap.css"></link> <!--Bootstrap CSS-->
+    <link rel="stylesheet" href="../assets/css/configurar.css"></link>
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.css"></link> <!--Bootstrap CSS-->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" /><!--Google Icons-->
 
 </head>
@@ -265,7 +265,7 @@ $conexion->close();
 
         <div class="col-12 col-lg-10 p-4 contenido container-fluid">
 
-            <form action="crear_sesion.php" method="POST">
+            <form action="../api/crear_sesion.php" method="POST">
 
 
 
@@ -530,7 +530,7 @@ $conexion->close();
     <!--================= Inicio zona scirpts =================-->
 
     <!--Scripts bootstrap-->
-    <script src="../Aparte/bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>
+    <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.js"></script>
 
     <!--Script para mostrar el valor del slider-->
     <script>

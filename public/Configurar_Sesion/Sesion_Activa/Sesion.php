@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../../conexion.php';
+require_once __DIR__ . '/../../../src/core/conexion.php';
 
 $sesionStmt = $conexion->prepare(
     'SELECT id_sesion, id_ficha, id_competencia, fecha_inicio, tolerancia_minutos, estado FROM sesion_asistencia WHERE estado = ? ORDER BY id_sesion DESC LIMIT 1'
@@ -69,9 +69,9 @@ $conexion->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asistencia</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="../../assets/css/sesion.css">
     </link>
-    <link rel="stylesheet" href="../../Aparte/bootstrap-5.3.8-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../../assets/vendor/bootstrap/css/bootstrap.css">
     </link> <!--Bootstrap CSS-->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     <!--Google Icons-->
@@ -511,7 +511,7 @@ $conexion->close();
     <!--================= Inicio zona scirpts =================-->
 
     <!--Scripts bootstrap-->
-    <script src="../../Aparte/bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>
+    <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.js"></script>
 
     <script>
         const btnNFC = document.getElementById("btnNFC");
@@ -645,7 +645,7 @@ $conexion->close();
                 return;
             }
 
-            fetch('../../registrar_asistencia.php', {
+            fetch('../../api/registrar_asistencia.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ id_sesion: sesionId, id_aprendiz: aprendiz.id_aprendiz })
@@ -672,7 +672,7 @@ $conexion->close();
         }
 
         btnTerminarSesion.addEventListener('click', () => {
-            fetch('../../terminar_sesion.php', {
+            fetch('../../api/terminar_sesion.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ id_sesion: sesionId })

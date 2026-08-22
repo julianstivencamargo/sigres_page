@@ -5,7 +5,7 @@
 session_start();
 
 
-require_once '../conexion.php';
+require_once __DIR__ . '/../../src/core/conexion.php';
 
 // Validar método POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -76,7 +76,7 @@ if ($queryInsert->execute()) {
     $queryInsert->close();
     $conexion->close();
     // Redirigir a la página de sesión activa.
-    header('Location: Sesion_Activa/Sesion.php');
+    header('Location: ../Configurar_Sesion/Sesion_Activa/Sesion.php');
     exit;
 }
 

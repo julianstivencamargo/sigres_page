@@ -4,13 +4,13 @@
 
 Este proyecto centraliza su documentación en la carpeta:
 
-`App/Aparte/Documentacion/`
+`docs/`
 
 Aquí se conservan todos los documentos técnicos, de avance y de planificación.
 
 El archivo principal de referencia ahora es:
 
-`App/Aparte/Documentacion/Documentacion.md`
+`docs/Documentacion.md`
 
 Desde este documento se puede acceder a las secciones clave del proyecto: MoSCoW, inventario de avance, Design Thinking y retrospectiva.
 
@@ -49,16 +49,16 @@ Desde este documento se puede acceder a las secciones clave del proyecto: MoSCoW
 ## 3. Inventario de lo que se lleva hasta el momento
 
 - Página de inicio y login funcionando.
-- Carpeta `App/Dashboard/` con la vista principal del panel.
-- Carpeta `App/Ajustes/` con la vista de configuración del sistema.
-- Carpeta `App/Registrar_Aprendices/` para gestión de aprendices.
-- Carpeta `App/Configurar_Sesion/` con formulario de configuración de sesión.
-- Carpeta `App/Aparte/bootstrap-5.3.8-dist/` con dependencias de Bootstrap.
-- Carpeta `App/Aparte/Documentacion/` con todos los documentos del proyecto.
+- Carpeta `public/Dashboard/` con la vista principal del panel.
+- Carpeta `public/Ajustes/` con la vista de configuración del sistema.
+- Carpeta `public/Registrar_Aprendices/` para gestión de aprendices.
+- Carpeta `public/Configurar_Sesion/` con formulario de configuración de sesión.
+- Carpeta `public/assets/vendor/bootstrap/` con dependencias de Bootstrap.
+- Carpeta `docs/` con todos los documentos del proyecto.
 - Integración con base de datos MySQL mediante `conexion.php`.
 - Páginas PHP para la gestión de sesión NFC.
 - Documentos de avance, configuración, estructura, pruebas, restricciones y sistema.
-- Inventario de datos de entrada y salida del flujo de login, sesión y asistencia NFC en `App/Aparte/Documentacion/Inventario.md`.
+- Inventario de datos de entrada y salida del flujo de login, sesión y asistencia NFC en `docs/Inventario.md`.
 
 ---
 
@@ -99,7 +99,7 @@ Las pruebas actuales se enfocan en:
 ### Qué funcionó
 
 - Estructura de carpetas clara por módulos.
-- Documentación centralizada en `Aparte/Documentacion/`.
+- Documentación centralizada en `docs/`.
 - Uso de PHP para cargar datos dinámicos desde la base de datos.
 - Avance visible en el control de sesiones y registro de asistencia.
 
@@ -119,16 +119,18 @@ Las pruebas actuales se enfocan en:
 
 ## 6. Rutas importantes y revisadas
 
-- `App/Aparte/Documentacion/Documentacion.md`
-- `App/Aparte/Documentacion/Avances.md`
-- `App/Aparte/Documentacion/Config.md`
-- `App/Aparte/Documentacion/EstructuraProyecto.md`
-- `App/Aparte/Documentacion/Pruebas.md`
-- `App/Aparte/Documentacion/Restricciones.md`
-- `App/Aparte/Documentacion/Sistema_de_Asistencias_full.md`
+- `docs/Documentacion.md`
+- `docs/Avances.md`
+- `docs/Config.md`
+- `docs/EstructuraProyecto.md`
+- `docs/Pruebas.md`
+- `docs/Restricciones.md`
+- `docs/Sistema_de_Asistencias_full.md`
 
 ### URLs de prueba en XAMPP
 
-- http://localhost/NFC/App/Configurar_Sesion/Configurar.php
+- http://localhost/Configurar_Sesion/Configurar.php (con DocumentRoot apuntando a `public/`)
+- Acceso alternativo sin tocar Apache: http://localhost/NFC/public/Configurar_Sesion/Configurar.php
+- Servidor de prueba rápido: `C:\xampp\php\php.exe -S localhost:8080 -t public`
 
 > Se revisaron las direcciones de archivos dentro de la carpeta de documentación para evitar rutas incorrectas y se normalizó un nombre de archivo con espacios.
