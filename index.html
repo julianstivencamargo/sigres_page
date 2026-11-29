@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGRES – Sistema Integral de Gestión para Restaurantes</title>
+<meta name="description" content="SIGRES es una propuesta tecnológica que integra pedidos, inventario, facturación y administración para restaurantes pequeños y medianos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101827;--bg2:#1D3557;--card:#162238;--card2:#1b2b46;--ac:#FF8C42;--tq:#25C4B8;--tx:#FFFFFF;--tx2:#CBD5E1;--bd:rgba(203,213,225,.14);--sh:0 12px 30px rgba(0,0,0,.28);--nav:rgba(16,24,39,.9)}
+[data-theme=light]{--bg:#F5F8FC;--bg2:#E3ECF7;--card:#FFFFFF;--card2:#F0F5FA;--ac:#D9600F;--tq:#0E7F77;--tx:#101827;--tx2:#475569;--bd:rgba(16,24,39,.12);--sh:0 10px 28px rgba(29,53,87,.1);--nav:rgba(245,248,252,.92)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+section{padding:80px 0;position:relative}
+.alt{background:linear-gradient(180deg,var(--bg),var(--bg2) 160%)}
+h1{font-size:clamp(2.1rem,4.5vw,3.5rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.2vw,2.35rem);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{color:var(--tx2)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tq);margin-bottom:10px}
+.head{max-width:760px;margin-bottom:36px}.head.c{margin-inline:auto;text-align:center}.head p{margin-top:10px}
+.grad{background:linear-gradient(90deg,var(--ac),var(--tq));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:8px 16px;font-size:.85rem;border-radius:8px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--tq);outline-offset:3px}
+.b1{background:var(--ac);color:#101827;box-shadow:0 6px 18px rgba(255,140,66,.25)}
+[data-theme=light] .b1{color:#fff}
+.b2{border-color:var(--tq);color:var(--tx);background:transparent}.b2:hover{background:rgba(37,196,184,.12)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;box-shadow:var(--sh);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--tq)}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:.04em}
+.logo-img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
+.links{display:flex;gap:4px;align-items:center}
+.links a{padding:6px 10px;border-radius:6px;font-size:.88rem;font-weight:600;color:var(--tx2);white-space:nowrap}
+.links a:hover,.links a.act{color:var(--tx);background:rgba(37,196,184,.14)}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{width:38px;height:38px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;display:grid;place-items:center}
+.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+#menuBtn{display:none}
+.sun{display:none}[data-theme=light] .sun{display:block}[data-theme=light] .moon{display:none}
+
+/* hero */
+#inicio{padding:130px 0 70px;overflow:hidden}
+#inicio:before{content:"";position:absolute;width:500px;height:500px;right:-100px;top:-100px;background:radial-gradient(circle,rgba(37,196,184,.18),transparent 65%);pointer-events:none}
+#inicio:after{content:"";position:absolute;width:420px;height:420px;left:-140px;bottom:-120px;background:radial-gradient(circle,rgba(255,140,66,.14),transparent 65%);pointer-events:none}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero p.sub{font-size:1.08rem;margin:16px 0 24px;max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:1px solid var(--bd);border-radius:99px;font-size:.78rem;background:var(--card);color:var(--tx2);margin-bottom:16px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.note{font-size:.84rem;margin-top:18px;padding:12px 14px;border-left:3px solid var(--tq);background:rgba(37,196,184,.08);border-radius:0 8px 8px 0;color:var(--tx)}
+
+/* dashboard mock */
+.mock{position:relative}
+.dash{background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden;font-size:.76rem}
+.dbar{display:flex;gap:6px;padding:9px 12px;background:var(--card2);align-items:center}
+.dbar span{width:9px;height:9px;border-radius:50%;background:#ef6a5e}.dbar span:nth-child(2){background:#f5bf4f}.dbar span:nth-child(3){background:#61c554}
+.dbar em{margin-left:8px;font-style:normal;color:var(--tx2);font-size:.68rem}
+.dbody{padding:12px;display:grid;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card2);border-radius:10px;padding:9px}.kpi small{color:var(--tx2);display:block;font-size:.7rem}.kpi strong{font-size:1rem}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.box{background:var(--card2);border-radius:10px;padding:9px}.box h4{font-size:.72rem;margin-bottom:6px;color:var(--tx2);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:5px;height:72px}
+.bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(var(--tq),var(--bg2));animation:grow 1.2s ease both;transform-origin:bottom}
+.bars i:nth-child(odd){background:linear-gradient(var(--ac),var(--bg2))}
+@keyframes grow{from{transform:scaleY(0)}}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tables i{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.64rem;color:#101827}
+.t-l{background:var(--tq)}.t-o{background:var(--ac)}.t-r{background:#94a3b8}
+.ord{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--bd);color:var(--tx2);font-size:.72rem}
+.ord b{color:var(--tq);font-weight:700}.ord b.w{color:var(--ac)}
+.inv div{margin-bottom:5px;font-size:.72rem}.inv span{display:block;height:5px;border-radius:3px;background:var(--bd);margin-top:2px;overflow:hidden}.inv span i{display:block;height:100%;background:var(--tq)}.inv .low i{background:var(--ac)}
+
+/* problem */
+.prob-card{display:flex;flex-direction:column}
+.prob-idx{font-size:.82rem;font-weight:800;color:var(--ac);margin-bottom:6px}
+.quote{text-align:center;margin-top:36px;font-size:1.25rem;font-weight:700}
+
+/* solution */
+.sol{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.diagram{position:relative;aspect-ratio:1;max-width:440px;margin:auto;width:100%}
+.diagram svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.diagram svg.lines line{stroke:var(--tq);stroke-width:1.5;stroke-dasharray:5 5;opacity:.6}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--tq));display:grid;place-items:center;text-align:center;color:#101827;font-weight:800;font-size:.78rem;line-height:1.2;box-shadow:0 0 0 10px rgba(37,196,184,.14),0 0 32px rgba(37,196,184,.3)}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:.8rem;font-weight:700;display:flex;gap:6px;align-items:center;box-shadow:var(--sh);white-space:nowrap}
+.pillars{display:grid;gap:12px;margin-top:20px}
+.pillar{padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}
+.pillar h3{color:var(--tq);font-size:1rem;margin-bottom:4px}
+.pillar p{font-size:.9rem}
+
+/* modules */
+.mod{display:flex;flex-direction:column;position:relative}
+.mod-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.mod-num{font-size:.78rem;font-weight:800;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.mod p{font-size:.86rem;margin-bottom:10px}
+.mod ul{list-style:none;font-size:.82rem;color:var(--tx2);display:grid;gap:4px;margin-bottom:12px}
+.mod li:before{content:"• ";color:var(--tq);font-weight:800}
+.ben{margin-top:auto;padding-top:10px;border-top:1px dashed var(--bd);font-size:.8rem;color:var(--tx)}
+.ben b{color:var(--ac)}
+.warn{margin:6px 0 10px;font-size:.76rem;padding:7px 10px;border-radius:8px;background:rgba(255,140,66,.12);color:var(--tx);border-left:3px solid var(--ac)}
+
+/* steps */
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step-card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 14px;text-align:left}
+.step-num{display:inline-block;width:28px;height:28px;border-radius:7px;background:var(--card2);color:var(--tq);border:1px solid var(--tq);text-align:center;line-height:26px;font-weight:800;font-size:.85rem;margin-bottom:8px}
+.step-card h3{font-size:.9rem;letter-spacing:.03em;margin-bottom:5px;color:var(--tx)}
+.step-card p{font-size:.82rem;line-height:1.4}
+.qr{margin-top:24px;display:flex;gap:20px;align-items:center;padding:20px;border-radius:14px}
+.qrbox{width:80px;height:80px;flex:none;border-radius:10px;background:#fff;padding:8px;display:grid}
+.qrbox svg{width:100%;height:100%}
+
+/* devices */
+.dev{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+.devs{position:relative;height:380px}
+.pc{position:absolute;left:0;top:10px;width:78%;border-radius:12px 12px 4px 4px;border:5px solid #2a3a56;background:var(--card);overflow:hidden;box-shadow:var(--sh)}
+.tab{position:absolute;right:2%;bottom:20px;width:34%;aspect-ratio:3/4;border-radius:14px;border:5px solid #2a3a56;background:var(--card);padding:9px;box-shadow:var(--sh);font-size:.62rem}
+.ph{position:absolute;left:44%;bottom:0;width:20%;min-width:92px;aspect-ratio:9/18;border-radius:16px;border:4px solid #2a3a56;background:var(--card);padding:7px;box-shadow:var(--sh);font-size:.56rem;z-index:2}
+.mini{height:5px;border-radius:3px;background:var(--bd);margin:4px 0}.mini.a{background:var(--ac);width:50%}.mini.t{background:var(--tq);width:70%}
+.tabs{display:grid;gap:10px}
+.tbtn{text-align:left;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--bd);cursor:pointer;color:var(--tx);font-family:inherit;transition:.2s}
+.tbtn.on,.tbtn:hover{border-color:var(--ac);transform:translateX(4px);background:var(--card2)}
+.tbtn strong{display:block;font-size:.92rem}
+.tbtn span{display:block;font-size:.84rem;color:var(--tx2);margin-top:3px;font-weight:500}
+.hl{outline:3px solid var(--ac);outline-offset:3px}
+
+/* benefits */
+.bn{padding:16px;border-radius:12px}
+.bn h3{font-size:.92rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.bn h3:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tq);flex:none}
+
+/* arch */
+.arch-box{max-width:860px;margin:0 auto}
+.arch-flow{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:28px;box-shadow:var(--sh);display:grid;gap:18px}
+.arch-step{display:flex;gap:16px;align-items:flex-start}
+.arch-num{width:36px;height:36px;border-radius:10px;background:var(--card2);border:1px solid var(--tq);color:var(--tq);display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
+.arch-content{flex:1}
+.arch-content h4{font-size:.98rem;color:var(--tx);margin-bottom:4px;font-weight:700}
+.arch-content p{font-size:.88rem;color:var(--tx2);line-height:1.5}
+.arch-sep{height:20px;margin-left:17px;border-left:2px dashed var(--bd);margin-top:-8px;margin-bottom:-6px}
+
+/* future */
+.fu{position:relative;border-style:dashed}
+.fu small{position:absolute;top:14px;right:14px;font-size:.68rem;color:var(--ac);font-weight:800;letter-spacing:.05em}
+
+/* cta */
+.ctab{border-radius:22px;padding:48px 28px;text-align:center;background:linear-gradient(135deg,var(--bg2),var(--card));border:1px solid var(--bd);position:relative;overflow:hidden;box-shadow:var(--sh)}
+[data-theme=light] .ctab{background:linear-gradient(135deg,#dbe8f7,#fff)}
+.ctab:before{content:"";position:absolute;width:340px;height:340px;right:-80px;top:-120px;background:radial-gradient(circle,rgba(255,140,66,.25),transparent 65%)}
+.ctab>*{position:relative}.ctab p{max-width:620px;margin:12px auto 22px}.ctab .cta{justify-content:center}
+
+/* form */
+.fw{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+form{padding:24px;display:grid;gap:12px}
+.f2c{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.84rem;font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font:inherit}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ef4444}
+.err{color:#f87171;font-size:.75rem;min-height:1em;margin-top:2px}
+[data-theme=light] .err{color:#b91c1c}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;color:var(--tx2)}.chk input{width:18px;height:18px;margin-top:2px;flex:none}
+.chk a{color:var(--tq);text-decoration:underline}
+.ok{display:none;padding:26px;text-align:center}.ok h3{font-size:1.3rem;color:var(--tq);margin:8px 0}
+.ok.show{display:block}
+
+/* team */
+.tm{text-align:center;padding:22px 14px;display:flex;flex-direction:column;align-items:center}
+.ph2{width:116px;height:116px;margin:0 auto 14px;border-radius:50%;overflow:hidden;border:2.5px solid var(--tq);background:var(--card2);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.ph2 img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;transition:transform .25s}
+.tm:hover .ph2 img{transform:scale(1.05)}
+.tm h3{font-size:.95rem;margin-bottom:4px}
+.tm small{color:var(--tx2);font-size:.78rem}
+.info{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.info span{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:.82rem;color:var(--tx2)}.info b{color:var(--tx)}
+
+/* footer */
+footer{background:var(--card2);border-top:1px solid var(--bd);padding:48px 0 24px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px}
+footer h4{margin-bottom:10px;font-size:.88rem}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.84rem}footer li a{color:var(--tx2)}footer li a:hover{color:var(--tq)}
+.copy{margin-top:32px;padding-top:16px;border-top:1px solid var(--bd);font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--tx2)}
+
+/* modal */
+dialog{margin:auto;max-width:540px;width:92%;padding:24px;border-radius:16px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+dialog::backdrop{background:rgba(0,0,0,.6)}dialog p{margin:8px 0}
+
+/* resp */
+@media(max-width:1040px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.steps-grid{grid-template-columns:repeat(3,1fr)}.hero,.sol,.dev,.arch,.fw{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.mock{max-width:540px;margin:16px auto 0}.devs{max-width:540px;margin:auto;width:100%}}
+@media(max-width:860px){#menuBtn{display:grid}.links{position:fixed;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:14px 22px 22px;border-bottom:1px solid var(--bd);transform:translateY(-140%);transition:transform .3s;max-height:calc(100vh - 66px);overflow:auto}.links.open{transform:none}.links a{padding:12px}}
+@media(max-width:640px){section{padding:54px 0}#inicio{padding-top:110px}.g4,.g3,.g2,.f2c,.fg,.steps-grid{grid-template-columns:1fr}.qr{flex-direction:column;text-align:center}.devs{height:310px}.copy{flex-direction:column}.node{font-size:.72rem;padding:6px 9px}.kpi strong{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a href="#inicio" class="logo" aria-label="SIGRES inicio"><img src="assets/sigres_icon.png" alt="Logo SIGRES" class="logo-img">SIGRES</a>
+<nav class="links" id="links" aria-label="Navegación principal">
+<a href="#inicio">Inicio</a><a href="#problema">Problema</a><a href="#solucion">Solución</a><a href="#funcionalidades">Funcionalidades</a><a href="#como-funciona">Cómo funciona</a><a href="#tecnologia">Tecnología</a><a href="#contacto">Contacto</a>
+</nav>
+<div class="tools">
+<button class="ib" id="theme" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+</button>
+<button class="ib" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+</div>
+</header>
+
+<main>
+<!-- 1 HERO -->
+<section id="inicio">
+<div class="wrap hero">
+<div class="rv">
+<span class="pill"><b></b>Propuesta tecnológica en desarrollo · SENA ADSO</span>
+<h1>Tu restaurante, <span class="grad">bajo control.</span> Tu equipo, <span class="grad">conectado.</span> Tu negocio, creciendo.</h1>
+<p class="sub">SIGRES integra pedidos, inventario, facturación y administración en una solución tecnológica diseñada para simplificar la operación diaria de tu restaurante.</p>
+<div class="cta">
+<a class="btn b1" href="#funcionalidades">Descubre SIGRES</a>
+<a class="btn b2" href="#contacto">Quiero conocer el proyecto</a>
+</div>
+<p class="note"><strong>"Tu restaurante merece una gestión más inteligente. Centraliza tus operaciones, conecta a tu equipo y mantén el control de tu negocio con SIGRES."</strong></p>
+</div>
+
+<div class="mock rv" aria-label="Ilustración de interfaz propuesta para el panel de administración">
+<div class="dash">
+<div class="dbar"><img src="assets/sigres_icon.png" alt="Icono" style="width:16px;height:16px;border-radius:3px;background:#fff;object-fit:contain"><span></span><span></span><span></span><em>SIGRES · Panel administrativo (propuesta de interfaz)</em></div>
+<div class="dbody">
+<div class="kpis"><div class="kpi"><small>Resumen de ventas</small><strong>Vista general</strong></div><div class="kpi"><small>Pedidos activos</small><strong>12 en curso</strong></div><div class="kpi"><small>Estado de mesas</small><strong>7 de 12 ocupadas</strong></div></div>
+<div class="row2">
+<div class="box"><h4>Gráficas de desempeño</h4><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:74%"></i></div></div>
+<div class="box"><h4>Estado de mesas</h4><div class="tables"><i class="t-o">1</i><i class="t-l">2</i><i class="t-o">3</i><i class="t-r">4</i><i class="t-l">5</i><i class="t-o">6</i><i class="t-o">7</i><i class="t-l">8</i></div></div>
+</div>
+<div class="row2">
+<div class="box"><h4>Pedidos activos</h4><div class="ord">Mesa 3 · Comanda<b class="w">En preparación</b></div><div class="ord">Mesa 1 · Comanda<b>Listo para entrega</b></div><div class="ord">Mesa 6 · Comanda<b class="w">Pendiente</b></div></div>
+<div class="box inv"><h4>Indicadores de inventario</h4><div>Existencias óptimas<span><i style="width:80%;display:block"></i></span></div><div class="low">Alerta stock mínimo<span><i style="width:18%;display:block"></i></span></div></div>
+</div>
+</div></div>
+</div>
+</div>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section id="problema" class="alt"><div class="wrap">
+<div class="head c rv">
+<span class="tag">El problema</span>
+<h2>Administrar un restaurante no debería ser otro problema.</h2>
+<p>Principales retos operativos y administrativos a los que se enfrenta un restaurante:</p>
+</div>
+<div class="grid g3" id="probGrid"></div>
+<p class="quote rv"><span class="grad">"Cuando cada área trabaja por separado, todo el restaurante lo siente."</span></p>
+</div></section>
+
+<!-- 3 SOLUCION -->
+<section id="solucion"><div class="wrap sol">
+<div class="rv">
+<span class="tag">La solución</span>
+<h2>Una solución integral para conectar cada parte de tu restaurante.</h2>
+<p style="margin-top:14px">SIGRES es una propuesta de plataforma tecnológica que conecta los principales procesos de un restaurante mediante una aplicación web y una aplicación móvil sincronizadas con una base de datos centralizada.</p>
+<div class="pillars">
+<div class="pillar"><h3>Centralización</h3><p>La información del restaurante se gestiona desde una plataforma integrada.</p></div>
+<div class="pillar"><h3>Sincronización</h3><p>Los diferentes módulos comparten información y permiten actualizar los procesos operativos en tiempo real.</p></div>
+<div class="pillar"><h3>Control</h3><p>Cada usuario accede a las funcionalidades correspondientes a su rol.</p></div>
+</div>
+</div>
+<div class="diagram rv" role="img" aria-label="Diagrama de integración de áreas con el sistema central SIGRES">
+<svg class="lines" viewBox="0 0 100 100"><line x1="50" y1="50" x2="50" y2="8"/><line x1="50" y1="50" x2="88" y2="28"/><line x1="50" y1="50" x2="88" y2="72"/><line x1="50" y1="50" x2="50" y2="92"/><line x1="50" y1="50" x2="12" y2="72"/><line x1="50" y1="50" x2="12" y2="28"/></svg>
+<div class="core">SIGRES<br>Sistema<br>central</div>
+<div class="node" style="left:50%;top:8%">Administración</div>
+<div class="node" style="left:84%;top:28%">Meseros</div>
+<div class="node" style="left:84%;top:72%">Cocina</div>
+<div class="node" style="left:50%;top:92%">Caja</div>
+<div class="node" style="left:16%;top:72%">Gerencia</div>
+<div class="node" style="left:16%;top:28%">Clientes</div>
+</div>
+</div></section>
+
+<!-- 4 FUNCIONALIDADES -->
+<section id="funcionalidades" class="alt"><div class="wrap">
+<div class="head c rv">
+<span class="tag">Funcionalidades</span>
+<h2>Todo lo que necesitas para gestionar tu restaurante, en un solo ecosistema.</h2>
+<p>Estructura modular diseñada para abarcar cada aspecto operativo del negocio:</p>
+</div>
+<div class="grid g4" id="modGrid"></div>
+</div></section>
+
+<!-- 5 COMO FUNCIONA -->
+<section id="como-funciona"><div class="wrap">
+<div class="head c rv">
+<span class="tag">¿Cómo funciona SIGRES?</span>
+<h2>Una operación conectada de principio a fin.</h2>
+<p>Flujo de trabajo integrado a lo largo de las distintas etapas del servicio:</p>
+</div>
+<div class="steps-grid rv" id="steps"></div>
+<div class="card qr rv">
+<div class="qrbox" aria-hidden="true"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" fill="#101827"><path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0z" /><path fill="#fff" d="M1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1z"/><path d="M4 0h1v1H4zM4 2h1v2H4zM5 4h2v1H5zM6 6h1v1H6zM8 5h1v2H8zM4 6h1v3H4zM7 8h2v1H7zM3 4h1v1H3z"/></svg></div>
+<div>
+<h3>Consulta digital mediante código QR</h3>
+<p>El cliente puede consultar el menú digital y su consumo mediante un código QR sin necesidad de registrarse. Los pedidos continúan siendo registrados directamente por el personal de servicio a través de la aplicación móvil.</p>
+</div>
+</div>
+</div></section>
+
+<!-- 6 EXPERIENCIAS -->
+<section id="experiencias" class="alt"><div class="wrap">
+<div class="head c rv">
+<span class="tag">Un sistema, diferentes experiencias</span>
+<h2>Cada persona tiene su herramienta. Todos trabajan conectados.</h2>
+</div>
+<div class="dev">
+<div class="devs rv" aria-label="Mockups de panel web, tablet de caja y móvil de meseros">
+<div class="pc" id="d-pc"><div class="dbar"><span></span><span></span><span></span><em style="margin-left:8px;font-size:.66rem;color:var(--tx2)">Panel administrativo web</em></div><div style="padding:10px;display:grid;gap:6px"><div class="kpis"><div class="kpi"><small>Ventas</small><strong>General</strong></div><div class="kpi"><small>Pedidos</small><strong>12</strong></div><div class="kpi"><small>Mesas</small><strong>7/12</strong></div></div><div class="box"><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:80%"></i></div></div></div></div>
+<div class="tab" id="d-tab"><strong>Caja</strong><div class="mini t"></div><div class="mini"></div><div class="mini"></div><div class="mini a"></div><div class="ord">Mesa 3<b>Cobrar</b></div><div class="ord">Mesa 6<b class="w">Abierta</b></div></div>
+<div class="ph" id="d-ph"><strong>Móvil / QR</strong><div class="mini a"></div><div class="mini"></div><div class="mini t"></div><div class="mini"></div><div class="ord">Mesa 3<b>Comanda</b></div></div>
+</div>
+<div class="tabs rv" id="devTabs">
+<button class="tbtn on" data-t="d-pc"><strong>Panel administrativo web</strong><span>Para administrar usuarios, productos, inventario, mesas, reportes y configuración general.</span></button>
+<button class="tbtn" data-t="d-ph"><strong>Aplicación móvil para meseros</strong><span>Para registrar pedidos desde las mesas y realizar seguimiento de las comandas.</span></button>
+<button class="tbtn" data-t="d-tab"><strong>Interfaz de caja</strong><span>Para gestionar consumos, pagos, facturación y cierre de cuentas.</span></button>
+<button class="tbtn" data-t="d-ph"><strong>Menú digital QR</strong><span>Para que los clientes consulten productos, precios y estado de consumo sin necesidad de crear una cuenta.</span></button>
+</div></div>
+</div></section>
+
+<!-- 7 BENEFICIOS -->
+<section id="beneficios"><div class="wrap">
+<div class="head c rv">
+<span class="tag">Beneficios para tu restaurante</span>
+<h2>Menos procesos dispersos. Más control sobre tu negocio.</h2>
+<p>Resultados proyectados que la solución busca aportar a la operación diaria:</p>
+</div>
+<div class="grid g4" id="benGrid"></div>
+</div></section>
+
+<!-- 8 TECNOLOGIA -->
+<section id="tecnologia" class="alt"><div class="wrap arch-box">
+<div class="head c rv">
+<span class="tag">Tecnología y arquitectura</span>
+<h2>Tecnología pensada para conectar y crecer.</h2>
+<p>Arquitectura cliente-servidor orientada a mantener sincronizada y segura toda la información operativa del restaurante en tiempo real:</p>
+</div>
+
+<div class="arch-flow rv" role="region" aria-label="Estructura cliente-servidor detallada">
+<div class="arch-step">
+<div class="arch-num">1</div>
+<div class="arch-content">
+<h4>Capa Cliente (Interfaces de Usuario)</h4>
+<p>Aplicación web responsiva para administración y tabletas de caja, junto a la aplicación móvil optimizada para la toma de comandas en mesa por los meseros.</p>
+</div>
+</div>
+<div class="arch-sep"></div>
+
+<div class="arch-step">
+<div class="arch-num">2</div>
+<div class="arch-content">
+<h4>Capa de Seguridad y Conectividad</h4>
+<p>Protocolo HTTPS cifrado de extremo a extremo con autenticación basada en tokens o sesiones seguras para control estricto de roles y permisos.</p>
+</div>
+</div>
+<div class="arch-sep"></div>
+
+<div class="arch-step">
+<div class="arch-num">3</div>
+<div class="arch-content">
+<h4>Capa de Lógica y Servicios (Backend)</h4>
+<p>Servidor centralizado con API REST que procesa la lógica del negocio, valida las operaciones y coordina la sincronización en tiempo real entre salón, cocina y caja.</p>
+</div>
+</div>
+<div class="arch-sep"></div>
+
+<div class="arch-step">
+<div class="arch-num">4</div>
+<div class="arch-content">
+<h4>Capa de Persistencia (Base de Datos)</h4>
+<p>Base de datos relacional centralizada que garantiza integridad transaccional, trazabilidad de pedidos, control exacto de inventario y generación de reportes.</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 9 FUTURO -->
+<section id="futuro"><div class="wrap">
+<div class="head c rv"><span class="tag">Visión de futuro</span><h2>SIGRES está diseñado para evolucionar.</h2><p>Ampliaciones proyectadas para fases posteriores de desarrollo:</p></div>
+<div class="grid g3" id="fuGrid"></div>
+</div></section>
+
+<!-- 10 CTA -->
+<section id="cta" style="padding-top:0"><div class="wrap"><div class="ctab rv">
+<span class="tag">Propuesta tecnológica</span>
+<h2>Es momento de transformar la manera de gestionar tu restaurante.</h2>
+<p>Descubre cómo SIGRES propone conectar cada proceso de tu negocio en una sola solución tecnológica. Conoce el proyecto, sus funcionalidades y su potencial para modernizar la operación de los restaurantes.</p>
+<div class="cta"><a class="btn b1" href="#contacto">Solicitar información</a><a class="btn b2" href="#funcionalidades">Conocer SIGRES</a></div>
+</div></div></section>
+
+<!-- 11 CONTACTO -->
+<section id="contacto" class="alt"><div class="wrap fw">
+<div class="rv">
+<span class="tag">Contacto</span>
+<h2>¿Te interesa conocer más sobre SIGRES?</h2>
+<p style="margin-top:14px">Déjanos tus datos para recibir más detalles del proyecto o manifestar interés en una futura demostración técnica.</p>
+</div>
+<div class="card rv" style="padding:0">
+<form id="form" novalidate>
+<div class="f2c">
+<div><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" placeholder="Nombre y apellidos" autocomplete="name" required><div class="err"></div></div>
+<div><label for="negocio">Nombre del restaurante o negocio *</label><input id="negocio" name="negocio" placeholder="Nombre de tu establecimiento" autocomplete="organization" required><div class="err"></div></div>
+</div>
+<div class="f2c">
+<div><label for="correo">Correo electrónico *</label><input id="correo" name="correo" type="email" placeholder="correo@ejemplo.com" autocomplete="email" required><div class="err"></div></div>
+<div><label for="tel">Teléfono de contacto *</label><input id="tel" name="telefono" type="tel" placeholder="Número telefónico" autocomplete="tel" required><div class="err"></div></div>
+</div>
+<div>
+<label for="cargo">Cargo o rol *</label>
+<select id="cargo" name="cargo" required>
+<option value="">Selecciona tu rol...</option>
+<option value="Propietario / Dueño">Propietario / Dueño</option>
+<option value="Administrador / Gerente">Administrador / Gerente</option>
+<option value="Jefe de operaciones / Cocina">Jefe de operaciones / Cocina</option>
+<option value="Instructor / Evaluador SENA">Instructor / Evaluador SENA</option>
+<option value="Otro">Otro</option>
+</select>
+<div class="err"></div>
+</div>
+<div>
+<label for="msg">Mensaje o consulta *</label>
+<textarea id="msg" name="mensaje" rows="4" placeholder="Escribe tu mensaje o consulta sobre el proyecto..." required></textarea>
+<div class="err"></div>
+</div>
+<div><label class="chk"><input type="checkbox" id="acepta" name="acepta_politica" required><span>Acepto la <a href="#" id="polLink">política de tratamiento de datos personales</a>. *</span></label><div class="err"></div></div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+<button class="btn b1" type="submit">Enviar solicitud</button>
+</form>
+<div class="ok" id="ok" role="status"><h3>Solicitud enviada</h3><p>Gracias por tu interés en el proyecto SIGRES. Nos pondremos en contacto contigo.</p><button class="btn b2" id="again" style="margin-top:16px">Enviar otra solicitud</button></div>
+</div>
+</div></section>
+
+<!-- 12 EQUIPO -->
+<section id="equipo"><div class="wrap">
+<div class="head c rv"><span class="tag">Sobre el equipo desarrollador</span><h2>Detrás de SIGRES hay un equipo que construye soluciones.</h2><p>Iniciativa de desarrollo tecnológico de aprendices del programa ADSO del SENA.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px" id="teamGrid"></div>
+<div class="info rv"><span><b>Programa:</b> Tecnología en Análisis y Desarrollo de Software (ADSO)</span><span><b>Institución:</b> Servicio Nacional de Aprendizaje – SENA</span><span><b>Ficha:</b> 3413974</span><span><b>Ubicación:</b> Neiva, Huila, Colombia</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><a href="#inicio" class="logo"><img src="assets/sigres_icon.png" alt="Logo SIGRES" class="logo-img">SIGRES</a><p style="margin-top:12px;font-size:.88rem"><strong>Sistema Integral de Gestión para Restaurantes.</strong><br>SIGRES – Tecnología para una gestión restaurantera más inteligente.</p></div>
+<div><h4>Navegación</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#problema">Problema</a></li><li><a href="#solucion">Solución</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#tecnologia">Tecnología</a></li></ul></div>
+<div><h4>Funcionalidades</h4><ul><li><a href="#funcionalidades">Los 8 módulos</a></li><li><a href="#experiencias">Experiencias</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#futuro">Visión de futuro</a></li></ul></div>
+<div><h4>Proyecto</h4><ul><li><a href="#equipo">Equipo desarrollador</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#" id="polLink2">Política de privacidad</a></li></ul></div>
+</div>
+<div class="copy"><span>© <span id="yr">2026</span> SIGRES · Proyecto formativo ADSO – SENA, ficha 3413974. Todos los derechos reservados.</span><span>Neiva, Huila, Colombia</span></div>
+</div></footer>
+
+<dialog id="pol"><h3>Política de tratamiento de datos personales</h3>
+<p>Los datos registrados en este formulario se utilizarán exclusivamente para brindar información relacionada con el proyecto SIGRES, bajo principios de confidencialidad y protección de datos.</p>
+<p><em>Texto provisional sujeto a validación por el equipo del proyecto.</em></p>
+<button class="btn b1" onclick="this.closest('dialog').close()" style="margin-top:10px">Cerrar</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const put=(id,html)=>$(id).innerHTML=html;
+
+/* 2. Problemas */
+put('#probGrid',[
+['1. Pedidos desorganizados','La comunicación manual entre meseros, cocina y caja puede provocar errores, duplicidad y retrasos.'],
+['2. Inventarios fuera de control','La falta de seguimiento de existencias dificulta conocer qué productos están disponibles.'],
+['3. Facturación con errores','Los cálculos y registros manuales pueden generar inconsistencias en las cuentas.'],
+['4. Falta de información centralizada','Utilizar herramientas independientes dificulta conocer el estado real del negocio.'],
+['5. Mesas y operaciones descoordinadas','La falta de comunicación entre el personal afecta la atención al cliente.'],
+['6. Decisiones sin información actualizada','La ausencia de reportes dificulta evaluar las ventas y el desempeño general.']
+].map(a=>`<div class="card prob-card rv"><span class="prob-idx">Desafío</span><h3>${a[0]}</h3><p style="margin-top:6px;font-size:.9rem">${a[1]}</p></div>`).join(''));
+
+/* 4. Los 8 módulos */
+const mods=[
+['Módulo 1. Autenticación y gestión de usuarios','Permite administrar los usuarios del sistema y controlar los permisos según su responsabilidad.',['Registro de usuarios','Inicio de sesión seguro','Gestión de roles (administrador, mesero, cajero y gerente)','Control de permisos'],'Cada integrante del equipo accede a las herramientas que necesita.'],
+['Módulo 2. Gestión de pedidos','Permite registrar, actualizar y realizar seguimiento de los pedidos realizados por los clientes.',['Registro de pedidos desde dispositivos móviles','Envío de comandas','Comunicación entre meseros y cocina','Actualización del estado de los pedidos'],'Mejor coordinación del servicio y reducción de errores en la toma de órdenes.'],
+['Módulo 3. Gestión de menú y productos','Centraliza la administración de los productos ofrecidos por el restaurante.',['Registro de productos','Administración de categorías','Actualización de precios','Disponibilidad de productos'],'Mayor control y organización de la oferta gastronómica.'],
+['Módulo 4. Gestión de inventario','Permite controlar las existencias de insumos y productos.',['Registro de inventario','Actualización de existencias','Control de entradas y salidas','Alertas de stock mínimo'],'Facilita la identificación de faltantes y mejora el control de los recursos.'],
+['Módulo 5. Facturación y caja','Facilita el proceso de cobro y administración de las cuentas de consumo.',['Generación de cuentas','Cálculo automatizado de consumos','Registro de pagos','Cierre de cuentas por mesa'],'Procesos de facturación más organizados y precisos.'],
+['Módulo 6. Gestión de mesas','Permite administrar y supervisar las mesas del restaurante.',['Registro y administración de mesas','Asociación de pedidos a mesas','Consulta del estado de las mesas','Seguimiento del consumo'],'Mayor visibilidad y organización del servicio.'],
+['Módulo 7. Reportes y analítica','Proporciona información para supervisar el desempeño del restaurante.',['Reportes de ventas','Información de inventario','Indicadores de desempeño','Visualización de estadísticas'],'Decisiones administrativas respaldadas por información organizada.'],
+['Módulo 8. Menú digital para clientes (QR)','Ofrece una experiencia digital para consultar el menú desde dispositivos móviles.',['Acceso mediante código QR','Consulta de productos y precios','Visualización del consumo','Consulta del estado del pedido'],'Facilita el acceso a la información del menú y mejora la experiencia del cliente.','IMPORTANTE: el menú QR permite consultar información, pero no permite realizar pedidos directamente. Los pedidos son registrados por los meseros mediante la aplicación móvil.']
+];
+put('#modGrid',mods.map((m,i)=>`<article class="card mod rv" id="mod-${i+1}"><div class="mod-header"><span class="mod-num">Módulo 0${i+1}</span></div><h3>${m[0]}</h3><p>${m[1]}</p><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul>${m[4]?`<div class="warn">${m[4]}</div>`:''}<div class="ben"><b>Beneficio:</b> ${m[3]}</div></article>`).join(''));
+
+/* 5. Cómo funciona */
+const st=[
+['Configuración','El administrador registra productos, categorías, mesas y usuarios.'],
+['Pedido','El mesero registra el pedido desde la aplicación móvil.'],
+['Preparación','La información llega al sistema y permite gestionar las comandas de cocina.'],
+['Facturación','Caja consulta los consumos, procesa los pagos y realiza el cierre de las cuentas.'],
+['Análisis','La administración y gerencia consultan reportes e indicadores del negocio.']
+];
+put('#steps',st.map((s,i)=>`<div class="step-card"><span class="step-num">${i+1}</span><h3>${s[0].toUpperCase()}</h3><p>${s[1]}</p></div>`).join(''));
+
+/* 6. Experiencias */
+document.querySelectorAll('#devTabs .tbtn').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#devTabs .tbtn').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');
+ document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+ const t=document.getElementById(b.dataset.t);
+ t.classList.add('hl');
+ setTimeout(()=>t.classList.remove('hl'),2000);
+});
+
+/* 7. Beneficios */
+put('#benGrid',[
+'Mayor organización de los pedidos',
+'Comunicación integrada entre las áreas operativas',
+'Mejor seguimiento del inventario',
+'Facturación más organizada',
+'Información centralizada',
+'Reportes para apoyar las decisiones',
+'Mejor coordinación del personal',
+'Experiencia digital para los clientes'
+].map(b=>`<div class="card bn rv"><h3>${b}</h3></div>`).join(''));
+
+/* 9. Visión de futuro */
+put('#fuGrid',[
+['Integración con pasarelas de pago electrónico','Posibilidad futura de procesar pagos electrónicos directamente en la plataforma.'],
+['Integración con plataformas de domicilios (delivery)','Conexión proyectada con servicios externos de entrega a domicilio.'],
+['Notificaciones por WhatsApp o SMS','Envío futuro de alertas y confirmaciones a clientes o personal.'],
+['Panel avanzado de analítica empresarial (Business Intelligence)','Proyección de tableros avanzados para análisis estratégico del negocio.'],
+['Módulo de reservas de mesas en línea','Posibilidad futura para que los clientes programen sus visitas con anticipación.'],
+['Programa de fidelización de clientes','Herramientas proyectadas para recompensar a los clientes frecuentes.']
+].map(f=>`<div class="card fu rv"><small>FUTURO</small><h3>${f[0]}</h3><p style="font-size:.88rem;margin-top:6px">${f[1]}</p></div>`).join(''));
+
+/* 12. Equipo Desarrollador */
+const teamMembers=[
+  {name:'Joseph Felipe Aguirre Churta',img:'assets/joseph_sena.jpg',role:'Aprendiz ADSO · SENA Ficha 3413974'},
+  {name:'Kevin Santiago Saavedra Chantris',img:'assets/kevin.jpg',role:'Aprendiz ADSO · SENA Ficha 3413974'},
+  {name:'Juan David Gómez Martínez',img:'assets/juan_david.jpg',role:'Aprendiz ADSO · SENA Ficha 3413974'},
+  {name:'Julián Stiven Camargo',img:'assets/julian_stiven_sena.jpg',role:'Aprendiz ADSO · SENA Ficha 3413974'},
+  {name:'Martin Julián Torres Fierro',img:'assets/martin_julian_sena.jpg',role:'Aprendiz ADSO · SENA Ficha 3413974'}
+];
+put('#teamGrid',teamMembers.map(m=>{
+  const photoHtml = m.img 
+    ? `<img src="${m.img}" alt="Fotografía de ${m.name}" loading="lazy">` 
+    : `<div style="display:grid;place-items:center;height:100%;font-weight:800;color:var(--tq)">${m.name.split(' ').map(p=>p[0]).slice(0,2).join('')}</div>`;
+  return `<div class="card tm rv"><div class="ph2">${photoHtml}</div><h3>${m.name}</h3><small>${m.role}</small></div>`;
+}).join(''));
+
+/* Modo claro / oscuro */
+const root=document.documentElement,saved=localStorage.getItem('sigres-theme');
+root.dataset.theme=saved||'dark';
+$('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;localStorage.setItem('sigres-theme',t)};
+
+/* Menú móvil */
+const lk=$('#links'),mb=$('#menuBtn');
+mb.onclick=()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+lk.querySelectorAll('a').forEach(a=>a.onclick=()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded',false)});
+
+/* Scroll animations + Scrollspy */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...lk.querySelectorAll('a')].map(a=>({a,s:$(a.getAttribute('href'))}));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)secs.forEach(x=>x.a.classList.toggle('act',x.s===e.target))}),{rootMargin:'-40% 0px -50% 0px'});
+secs.forEach(x=>x.s&&so.observe(x.s));
+
+/* Política modal */
+['#polLink','#polLink2'].forEach(s=>$(s).onclick=e=>{e.preventDefault();$('#pol').showModal()});
+$('#yr').textContent=new Date().getFullYear();
+
+/* Formulario */
+const FORM_ENDPOINT="";
+const f=$('#form');
+const msgs={
+ nombre:'Ingresa tu nombre completo.',
+ negocio:'Ingresa el nombre de tu restaurante o negocio.',
+ correo:'Ingresa un correo electrónico válido.',
+ tel:'Ingresa un teléfono de contacto válido (7 a 15 dígitos).',
+ cargo:'Selecciona tu cargo o rol.',
+ msg:'Escribe tu mensaje o consulta.',
+ acepta:'Debes aceptar la política de tratamiento de datos personales.'
+};
+function check(el){
+ let ok=true;const v=(el.value||'').trim();
+ if(el.type==='checkbox')ok=el.checked;
+ else if(!v)ok=false;
+ else if(el.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+ else if(el.type==='tel')ok=/^\+?[\d\s()-]{7,18}$/.test(v)&&v.replace(/\D/g,'').length>=7&&v.replace(/\D/g,'').length<=15;
+ else if(el.id==='nombre')ok=v.length>=3;
+ else if(el.id==='msg')ok=v.length>=6;
+ el.setAttribute('aria-invalid',!ok);
+ let p=el.parentElement;while(p&&!p.querySelector(':scope > .err'))p=p.parentElement;const er=p&&p.querySelector(':scope > .err');
+ if(er)er.textContent=ok?'':msgs[el.id];
+ return ok;
+}
+f.querySelectorAll('input:not([name=_honey]),select,textarea').forEach(el=>el.addEventListener('blur',()=>check(el)));
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const els=[...f.querySelectorAll('input:not([name=_honey]),select,textarea')];
+ const bad=els.filter(el=>!check(el));if(bad.length){bad[0].focus();return}
+ if(f._honey&&f._honey.value)return;
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+ try{
+  if(FORM_ENDPOINT){const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});if(!r.ok)throw 0}
+  f.style.display='none';$('#ok').classList.add('show');f.reset();
+ }catch{alert('No se pudo enviar la solicitud. Inténtalo nuevamente.')}
+ btn.disabled=false;btn.textContent='Enviar solicitud';
+});
+$('#again').onclick=()=>{$('#ok').classList.remove('show');f.style.display='grid'};
+</script>
+</body>
+</html>
