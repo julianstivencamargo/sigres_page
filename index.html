@@ -122,19 +122,49 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 .qrbox{width:80px;height:80px;flex:none;border-radius:10px;background:#fff;padding:8px;display:grid}
 .qrbox svg{width:100%;height:100%}
 
-/* devices */
-.dev{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
-.devs{position:relative;height:380px}
-.pc{position:absolute;left:0;top:10px;width:78%;border-radius:12px 12px 4px 4px;border:5px solid #2a3a56;background:var(--card);overflow:hidden;box-shadow:var(--sh)}
-.tab{position:absolute;right:2%;bottom:20px;width:34%;aspect-ratio:3/4;border-radius:14px;border:5px solid #2a3a56;background:var(--card);padding:9px;box-shadow:var(--sh);font-size:.62rem}
-.ph{position:absolute;left:44%;bottom:0;width:20%;min-width:92px;aspect-ratio:9/18;border-radius:16px;border:4px solid #2a3a56;background:var(--card);padding:7px;box-shadow:var(--sh);font-size:.56rem;z-index:2}
-.mini{height:5px;border-radius:3px;background:var(--bd);margin:4px 0}.mini.a{background:var(--ac);width:50%}.mini.t{background:var(--tq);width:70%}
-.tabs{display:grid;gap:10px}
-.tbtn{text-align:left;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--bd);cursor:pointer;color:var(--tx);font-family:inherit;transition:.2s}
-.tbtn.on,.tbtn:hover{border-color:var(--ac);transform:translateX(4px);background:var(--card2)}
-.tbtn strong{display:block;font-size:.92rem}
-.tbtn span{display:block;font-size:.84rem;color:var(--tx2);margin-top:3px;font-weight:500}
-.hl{outline:3px solid var(--ac);outline-offset:3px}
+/* devices / screens showcase */
+.dev{display:grid;grid-template-columns:1fr 1.35fr;gap:36px;align-items:stretch}
+.tabs{display:grid;gap:12px;align-content:start}
+.tbtn{text-align:left;padding:16px 18px;border-radius:14px;background:var(--card);border:1.5px solid var(--bd);cursor:pointer;color:var(--tx);font-family:inherit;transition:transform .2s,border-color .2s,background .2s;position:relative}
+.tbtn:hover{border-color:var(--tq);background:var(--card2);transform:translateX(4px)}
+.tbtn.on{border-color:var(--ac);background:var(--card2);transform:translateX(6px);box-shadow:0 6px 20px rgba(255,140,66,.15)}
+.tbtn.on:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--ac)}
+.tbtn strong{display:block;font-size:.95rem;color:var(--tx)}
+.tbtn span{display:block;font-size:.84rem;color:var(--tx2);margin-top:4px;font-weight:500;line-height:1.4}
+
+.screens-stage{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);overflow:hidden;min-height:430px;display:flex}
+.screen-panel{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transition:opacity .35s ease,transform .35s ease,visibility .35s ease;pointer-events:none;background:var(--card)}
+.screen-panel.active{position:relative;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+
+.sp-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.sp-title{font-size:.95rem;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px}
+.sp-badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--tq);border:1px solid var(--bd)}
+.sp-actions{display:flex;gap:6px}
+.sp-dot{width:9px;height:9px;border-radius:50%;background:var(--bd)}
+
+.sp-grid{display:grid;gap:12px}
+.sp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sp-kpi{background:var(--card2);border-radius:10px;padding:12px;border:1px solid var(--bd)}
+.sp-kpi small{display:block;font-size:.72rem;color:var(--tx2)}
+.sp-kpi strong{font-size:1.05rem;color:var(--tx);font-weight:800}
+
+.sp-row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.sp-box{background:var(--card2);border-radius:10px;padding:12px;border:1px solid var(--bd)}
+.sp-box h5{font-size:.78rem;font-weight:700;color:var(--tx);margin-bottom:8px}
+
+.sp-list{list-style:none;display:grid;gap:6px;font-size:.78rem}
+.sp-list li{display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;background:var(--card);color:var(--tx2)}
+.sp-list li b{color:var(--tq);font-weight:700}
+.sp-list li b.alert{color:var(--ac)}
+
+.sp-table-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sp-table-pill{padding:8px 4px;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;color:#101827}
+.sp-t-busy{background:var(--ac)}
+.sp-t-free{background:var(--tq)}
+.sp-t-res{background:#94a3b8}
+
+.sp-features{margin-top:auto;padding-top:14px;border-top:1px dashed var(--bd);display:flex;flex-wrap:wrap;gap:6px}
+.sp-pill-feat{font-size:.74rem;padding:4px 10px;border-radius:6px;background:rgba(37,196,184,.12);color:var(--tx);border:1px solid rgba(37,196,184,.25)}
 
 /* benefits */
 .bn{padding:16px;border-radius:12px}
@@ -197,9 +227,9 @@ dialog{margin:auto;max-width:540px;width:92%;padding:24px;border-radius:16px;bac
 dialog::backdrop{background:rgba(0,0,0,.6)}dialog p{margin:8px 0}
 
 /* resp */
-@media(max-width:1040px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.steps-grid{grid-template-columns:repeat(3,1fr)}.hero,.sol,.dev,.arch,.fw{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.mock{max-width:540px;margin:16px auto 0}.devs{max-width:540px;margin:auto;width:100%}}
+@media(max-width:1040px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.steps-grid{grid-template-columns:repeat(3,1fr)}.hero,.sol,.dev,.arch,.fw{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.mock{max-width:540px;margin:16px auto 0}.dev{grid-template-columns:1fr}.screens-stage{min-height:460px}}
 @media(max-width:860px){#menuBtn{display:grid}.links{position:fixed;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:14px 22px 22px;border-bottom:1px solid var(--bd);transform:translateY(-140%);transition:transform .3s;max-height:calc(100vh - 66px);overflow:auto}.links.open{transform:none}.links a{padding:12px}}
-@media(max-width:640px){section{padding:54px 0}#inicio{padding-top:110px}.g4,.g3,.g2,.f2c,.fg,.steps-grid{grid-template-columns:1fr}.qr{flex-direction:column;text-align:center}.devs{height:310px}.copy{flex-direction:column}.node{font-size:.72rem;padding:6px 9px}.kpi strong{font-size:.9rem}}
+@media(max-width:640px){section{padding:54px 0}#inicio{padding-top:110px}.g4,.g3,.g2,.f2c,.fg,.steps-grid,.sp-kpis,.sp-row{grid-template-columns:1fr}.qr{flex-direction:column;text-align:center}.copy{flex-direction:column}.node{font-size:.72rem;padding:6px 9px}.kpi strong{font-size:.9rem}.screens-stage{min-height:auto}.screen-panel{position:relative;display:none;opacity:0;transform:none;transition:opacity .3s}.screen-panel.active{display:flex;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -321,19 +351,203 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog p{margin:8px 0}
 <div class="head c rv">
 <span class="tag">Un sistema, diferentes experiencias</span>
 <h2>Cada persona tiene su herramienta. Todos trabajan conectados.</h2>
+<p>Haz clic en cada rol para ver detalladamente cómo luce y funciona su interfaz específica:</p>
 </div>
 <div class="dev">
-<div class="devs rv" aria-label="Mockups de panel web, tablet de caja y móvil de meseros">
-<div class="pc" id="d-pc"><div class="dbar"><span></span><span></span><span></span><em style="margin-left:8px;font-size:.66rem;color:var(--tx2)">Panel administrativo web</em></div><div style="padding:10px;display:grid;gap:6px"><div class="kpis"><div class="kpi"><small>Ventas</small><strong>General</strong></div><div class="kpi"><small>Pedidos</small><strong>12</strong></div><div class="kpi"><small>Mesas</small><strong>7/12</strong></div></div><div class="box"><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:80%"></i></div></div></div></div>
-<div class="tab" id="d-tab"><strong>Caja</strong><div class="mini t"></div><div class="mini"></div><div class="mini"></div><div class="mini a"></div><div class="ord">Mesa 3<b>Cobrar</b></div><div class="ord">Mesa 6<b class="w">Abierta</b></div></div>
-<div class="ph" id="d-ph"><strong>Móvil / QR</strong><div class="mini a"></div><div class="mini"></div><div class="mini t"></div><div class="mini"></div><div class="ord">Mesa 3<b>Comanda</b></div></div>
-</div>
 <div class="tabs rv" id="devTabs">
-<button class="tbtn on" data-t="d-pc"><strong>Panel administrativo web</strong><span>Para administrar usuarios, productos, inventario, mesas, reportes y configuración general.</span></button>
-<button class="tbtn" data-t="d-ph"><strong>Aplicación móvil para meseros</strong><span>Para registrar pedidos desde las mesas y realizar seguimiento de las comandas.</span></button>
-<button class="tbtn" data-t="d-tab"><strong>Interfaz de caja</strong><span>Para gestionar consumos, pagos, facturación y cierre de cuentas.</span></button>
-<button class="tbtn" data-t="d-ph"><strong>Menú digital QR</strong><span>Para que los clientes consulten productos, precios y estado de consumo sin necesidad de crear una cuenta.</span></button>
-</div></div>
+<button class="tbtn on" data-screen="screen-admin">
+<strong>Panel administrativo web</strong>
+<span>Control central para gerencia: reportes de ventas, configuración de menú, gestión de usuarios y compras de insumos.</span>
+</button>
+<button class="tbtn" data-screen="screen-waiter">
+<strong>Aplicación móvil para meseros</strong>
+<span>Herramienta táctil en mesa: selección de platos, opciones de comanda y despacho instantáneo a cocina.</span>
+</button>
+<button class="tbtn" data-screen="screen-cashier">
+<strong>Interfaz de facturación y caja</strong>
+<span>Terminal de cobros: consolidación de consumos por mesa, cálculo de propina, múltiples formas de pago y cierre.</span>
+</button>
+<button class="tbtn" data-screen="screen-qr">
+<strong>Menú digital para clientes (QR)</strong>
+<span>Experiencia móvil para comensales: consulta de precios, fotos de platos, estado de cuenta y tiempo estimado sin apps extras.</span>
+</button>
+</div>
+
+<div class="screens-stage rv" aria-live="polite">
+<!-- PANTALLA 1: ADMIN WEB -->
+<div class="screen-panel active" id="screen-admin">
+<div class="sp-header">
+<div class="sp-title">
+<img src="assets/sigres_icon.png" alt="" style="width:20px;height:20px;border-radius:4px;background:#fff;object-fit:contain">
+Panel Administrativo Web
+</div>
+<span class="sp-badge">Rol: Gerente / Administrador</span>
+</div>
+<div class="sp-grid">
+<div class="sp-kpis">
+<div class="sp-kpi"><small>Ventas totales del día</small><strong>$ 1.840.000</strong></div>
+<div class="sp-kpi"><small>Mesas en atención</small><strong>8 de 12 activas</strong></div>
+<div class="sp-kpi"><small>Tiempo prom. despacho</small><strong>14 min</strong></div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Resumen operativo en tiempo real</h5>
+<ul class="sp-list">
+<li><span>Mesa 4 · Plato fuerte</span><b>En preparación</b></li>
+<li><span>Mesa 2 · Postres y bebidas</span><b>Entregado</b></li>
+<li><span>Mesa 7 · Cuenta solicitada</span><b class="alert">Por cobrar</b></li>
+<li><span>Mesa 1 · Entrada servida</span><b>En consumo</b></li>
+</ul>
+</div>
+<div class="sp-box">
+<h5>Alerta de inventario crítico</h5>
+<ul class="sp-list">
+<li><span>Lomo de res (kg)</span><b class="alert">4.2 kg restantes</b></li>
+<li><span>Queso mozzarella</span><b>12.5 kg</b></li>
+<li><span>Salsa de la casa</span><b>8 botellas</b></li>
+<li><span>Papas rústicas</span><b class="alert">3 bolsas</b></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sp-features">
+<span class="sp-pill-feat">Gestión de usuarios y permisos</span>
+<span class="sp-pill-feat">Auditoría de cortes de caja</span>
+<span class="sp-pill-feat">Configuración del menú y precios</span>
+<span class="sp-pill-feat">Histórico de ventas por rango</span>
+</div>
+</div>
+
+<!-- PANTALLA 2: APP MESERO -->
+<div class="screen-panel" id="screen-waiter">
+<div class="sp-header">
+<div class="sp-title">
+App Móvil · Toma de Comandas
+</div>
+<span class="sp-badge">Rol: Mesero de Sala</span>
+</div>
+<div class="sp-grid">
+<div class="sp-kpis">
+<div class="sp-kpi"><small>Mesa seleccionada</small><strong>Mesa #03 (4 pax)</strong></div>
+<div class="sp-kpi"><small>Mesero asignado</small><strong>Turno Tarde</strong></div>
+<div class="sp-kpi"><small>Comanda activa</small><strong>#CMD-108</strong></div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Platos agregados al pedido</h5>
+<ul class="sp-list">
+<li><span>2x Hamburguesa Clásica (Término medio)</span><b>Listo</b></li>
+<li><span>1x Pizza Artesanal 4 Quesos</span><b>En horno</b></li>
+<li><span>3x Jugo natural en agua</span><b>Servido</b></li>
+<li><span>1x Porción papas adicionales</span><b>Pendiente</b></li>
+</ul>
+</div>
+<div class="sp-box">
+<h5>Acciones de servicio en mesa</h5>
+<ul class="sp-list">
+<li><span>Enviar orden a cocina</span><b>1 clic inmediato</b></li>
+<li><span>Añadir notas especiales (sin cebolla)</span><b>Habilitado</b></li>
+<li><span>Dividir cuenta por persona</span><b>Configurado</b></li>
+<li><span>Notificación sonora de cocina</span><b>Activa</b></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sp-features">
+<span class="sp-pill-feat">Despacho sin papeles</span>
+<span class="sp-pill-feat">Menos tiempo de espera</span>
+<span class="sp-pill-feat">Cero errores de pedido</span>
+<span class="sp-pill-feat">Sincronización instantánea</span>
+</div>
+</div>
+
+<!-- PANTALLA 3: INTERFAZ CAJA -->
+<div class="screen-panel" id="screen-cashier">
+<div class="sp-header">
+<div class="sp-title">
+Terminal de Facturación y Caja
+</div>
+<span class="sp-badge">Rol: Cajero / Facturación</span>
+</div>
+<div class="sp-grid">
+<div class="sp-kpis">
+<div class="sp-kpi"><small>Caja actual</small><strong>Caja Principal #01</strong></div>
+<div class="sp-kpi"><small>Total por cobrar</small><strong>$ 148.500</strong></div>
+<div class="sp-kpi"><small>Mesa a liquidar</small><strong>Mesa #06</strong></div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Desglose de consumo y cálculo automático</h5>
+<ul class="sp-list">
+<li><span>Subtotal consumido</span><b>$ 135.000</b></li>
+<li><span>Propina sugerida (10%)</span><b>$ 13.500</b></li>
+<li><span>Impuesto al consumo</span><b>Incluido</b></li>
+<li><span>Total definitivo a pagar</span><b class="alert">$ 148.500</b></li>
+</ul>
+</div>
+<div class="sp-box">
+<h5>Métodos de pago admitidos</h5>
+<ul class="sp-list">
+<li><span>Efectivo recibido</span><b>Calcula cambio</b></li>
+<li><span>Datafono / Tarjetas</span><b>Voucher asociado</b></li>
+<li><span>Transferencia / QR Bancario</span><b>Verificado</b></li>
+<li><span>Cierre y liberación de mesa</span><b>Automático</b></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sp-features">
+<span class="sp-pill-feat">Cierre de cuentas ágil</span>
+<span class="sp-pill-feat">Cuadre de caja exacto</span>
+<span class="sp-pill-feat">Reporte de pagos por método</span>
+<span class="sp-pill-feat">Liberación automática de mesas</span>
+</div>
+</div>
+
+<!-- PANTALLA 4: CLIENTE QR -->
+<div class="screen-panel" id="screen-qr">
+<div class="sp-header">
+<div class="sp-title">
+Menú Digital Interactivo para Clientes
+</div>
+<span class="sp-badge">Acceso Comensal: Código QR</span>
+</div>
+<div class="sp-grid">
+<div class="sp-kpis">
+<div class="sp-kpi"><small>Mesa detectada</small><strong>Mesa #05</strong></div>
+<div class="sp-kpi"><small>Estado de comanda</small><strong>En preparación</strong></div>
+<div class="sp-kpi"><small>Tiempo aprox. cocina</small><strong>8 a 10 min</strong></div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Tu mesa en vivo (Consulta transparente)</h5>
+<ul class="sp-list">
+<li><span>Entrada: Nachos con guacamole</span><b>Servido</b></li>
+<li><span>Platos principales (2)</span><b>En cocina</b></li>
+<li><span>Bebidas refrescantes</span><b>Servido</b></li>
+<li><span>Total acumulado hasta el momento</span><b>$ 64.000</b></li>
+</ul>
+</div>
+<div class="sp-box">
+<h5>Ventajas para el cliente</h5>
+<ul class="sp-list">
+<li><span>Sin necesidad de descargar apps</span><b>100% web móvil</b></li>
+<li><span>Precios claros y actualizados</span><b>Sin sorpresas</b></li>
+<li><span>Fotos y alérgenos visibles</span><b>Detallado</b></li>
+<li><span>Orden segura registrada por mesero</span><b>Sin confusiones</b></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sp-features">
+<span class="sp-pill-feat">Transparencia en el consumo</span>
+<span class="sp-pill-feat">Experiencia moderna de atención</span>
+<span class="sp-pill-feat">Menos ansiedad de espera</span>
+<span class="sp-pill-feat">Autonomía para el comensal</span>
+</div>
+</div>
+</div>
+</div>
 </div></section>
 
 <!-- 7 BENEFICIOS -->
@@ -508,14 +722,28 @@ const st=[
 ];
 put('#steps',st.map((s,i)=>`<div class="step-card"><span class="step-num">${i+1}</span><h3>${s[0].toUpperCase()}</h3><p>${s[1]}</p></div>`).join(''));
 
-/* 6. Experiencias */
-document.querySelectorAll('#devTabs .tbtn').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('#devTabs .tbtn').forEach(x=>x.classList.remove('on'));
- b.classList.add('on');
- document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
- const t=document.getElementById(b.dataset.t);
- t.classList.add('hl');
- setTimeout(()=>t.classList.remove('hl'),2000);
+/* 6. Experiencias - Transición pantalla por pantalla */
+const tabButtons = document.querySelectorAll('#devTabs .tbtn');
+const screenPanels = document.querySelectorAll('.screen-panel');
+
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.screen;
+    if (!targetId) return;
+
+    // Actualizar estado activo en botones
+    tabButtons.forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+
+    // Cambiar de pantalla con transición suave
+    screenPanels.forEach(panel => {
+      if (panel.id === targetId) {
+        panel.classList.add('active');
+      } else {
+        panel.classList.remove('active');
+      }
+    });
+  });
 });
 
 /* 7. Beneficios */
