@@ -132,39 +132,43 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 .tbtn strong{display:block;font-size:.95rem;color:var(--tx)}
 .tbtn span{display:block;font-size:.84rem;color:var(--tx2);margin-top:4px;font-weight:500;line-height:1.4}
 
-.screens-stage{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);overflow:hidden;min-height:430px;display:flex}
-.screen-panel{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transition:opacity .35s ease,transform .35s ease,visibility .35s ease;pointer-events:none;background:var(--card)}
+.screens-stage{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;min-height:480px;display:flex}
+.screen-panel{position:absolute;inset:0;padding:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(16px) scale(.98);transition:opacity .35s ease,transform .35s ease,visibility .35s ease;pointer-events:none;background:var(--card);font-size:.76rem}
 .screen-panel.active{position:relative;opacity:1;visibility:visible;transform:none;pointer-events:auto}
 
-.sp-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--bd);margin-bottom:16px}
-.sp-title{font-size:.95rem;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px}
-.sp-badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--tq);border:1px solid var(--bd)}
-.sp-actions{display:flex;gap:6px}
-.sp-dot{width:9px;height:9px;border-radius:50%;background:var(--bd)}
+.sp-dbar{display:flex;gap:6px;padding:10px 14px;background:var(--card2);align-items:center;border-bottom:1px solid var(--bd)}
+.sp-dbar span{width:9px;height:9px;border-radius:50%;background:#ef6a5e}.sp-dbar span:nth-child(2){background:#f5bf4f}.sp-dbar span:nth-child(3){background:#61c554}
+.sp-dbar em{margin-left:8px;font-style:normal;color:var(--tx2);font-size:.7rem;font-weight:600}
+.sp-dbar .sp-badge{margin-left:auto;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(37,196,184,.14);color:var(--tq);border:1px solid rgba(37,196,184,.25)}
 
-.sp-grid{display:grid;gap:12px}
-.sp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sp-kpi{background:var(--card2);border-radius:10px;padding:12px;border:1px solid var(--bd)}
-.sp-kpi small{display:block;font-size:.72rem;color:var(--tx2)}
+.sp-body{padding:14px;display:grid;gap:10px;flex:1}
+.sp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sp-kpi{background:var(--card2);border-radius:10px;padding:10px;border:1px solid var(--bd)}
+.sp-kpi small{display:block;font-size:.68rem;color:var(--tx2);margin-bottom:2px}
 .sp-kpi strong{font-size:1.05rem;color:var(--tx);font-weight:800}
 
-.sp-row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
-.sp-box{background:var(--card2);border-radius:10px;padding:12px;border:1px solid var(--bd)}
-.sp-box h5{font-size:.78rem;font-weight:700;color:var(--tx);margin-bottom:8px}
+.sp-row{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.sp-box{background:var(--card2);border-radius:10px;padding:10px;border:1px solid var(--bd)}
+.sp-box h5{font-size:.72rem;font-weight:700;color:var(--tx2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
 
-.sp-list{list-style:none;display:grid;gap:6px;font-size:.78rem}
-.sp-list li{display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;background:var(--card);color:var(--tx2)}
-.sp-list li b{color:var(--tq);font-weight:700}
-.sp-list li b.alert{color:var(--ac)}
+.sp-bars{display:flex;align-items:flex-end;gap:5px;height:72px}
+.sp-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(var(--tq),var(--bg2));animation:grow 1.2s ease both;transform-origin:bottom}
+.sp-bars i:nth-child(odd){background:linear-gradient(var(--ac),var(--bg2))}
 
-.sp-table-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.sp-table-pill{padding:8px 4px;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;color:#101827}
-.sp-t-busy{background:var(--ac)}
-.sp-t-free{background:var(--tq)}
-.sp-t-res{background:#94a3b8}
+.sp-tables{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.sp-tables i{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.64rem;color:#101827}
 
-.sp-features{margin-top:auto;padding-top:14px;border-top:1px dashed var(--bd);display:flex;flex-wrap:wrap;gap:6px}
-.sp-pill-feat{font-size:.74rem;padding:4px 10px;border-radius:6px;background:rgba(37,196,184,.12);color:var(--tx);border:1px solid rgba(37,196,184,.25)}
+.sp-ord{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd);color:var(--tx2);font-size:.72rem}
+.sp-ord b{color:var(--tq);font-weight:700}.sp-ord b.w{color:var(--ac)}.sp-ord b.done{color:#61c554}
+
+.sp-inv div{margin-bottom:6px;font-size:.72rem}.sp-inv span{display:block;height:5px;border-radius:3px;background:var(--bd);margin-top:2px;overflow:hidden}.sp-inv span i{display:block;height:100%;background:var(--tq)}.sp-inv .low i{background:var(--ac)}
+
+.sp-pay{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.sp-pay-btn{padding:6px;border-radius:6px;background:var(--card);border:1px solid var(--bd);text-align:center;font-size:.66rem;font-weight:700;color:var(--tx)}
+.sp-pay-btn.on{border-color:var(--tq);color:var(--tq);background:rgba(37,196,184,.1)}
+
+.sp-features{margin-top:auto;padding:10px 14px;background:var(--card2);border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px}
+.sp-pill-feat{font-size:.68rem;padding:3px 8px;border-radius:6px;background:var(--card);color:var(--tx2);border:1px solid var(--bd)}
 
 /* benefits */
 .bn{padding:16px;border-radius:12px}
@@ -374,176 +378,202 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog p{margin:8px 0}
 </div>
 
 <div class="screens-stage rv" aria-live="polite">
-<!-- PANTALLA 1: ADMIN WEB -->
+<!-- PANTALLA 1: ADMIN WEB (DASHBOARD SAAS) -->
 <div class="screen-panel active" id="screen-admin">
-<div class="sp-header">
-<div class="sp-title">
-<img src="assets/sigres_icon.png" alt="" style="width:20px;height:20px;border-radius:4px;background:#fff;object-fit:contain">
-Panel Administrativo Web
+<div class="sp-dbar">
+<span></span><span></span><span></span>
+<em>SIGRES · Panel de Control Gerencial</em>
+<span class="sp-badge">Rol: Administrador / Gerente</span>
 </div>
-<span class="sp-badge">Rol: Gerente / Administrador</span>
-</div>
-<div class="sp-grid">
+<div class="sp-body">
 <div class="sp-kpis">
 <div class="sp-kpi"><small>Ventas totales del día</small><strong>$ 1.840.000</strong></div>
-<div class="sp-kpi"><small>Mesas en atención</small><strong>8 de 12 activas</strong></div>
-<div class="sp-kpi"><small>Tiempo prom. despacho</small><strong>14 min</strong></div>
+<div class="sp-kpi"><small>Pedidos activos en sala</small><strong>12 en curso</strong></div>
+<div class="sp-kpi"><small>Ocupación de salón</small><strong>8 / 12 mesas</strong></div>
 </div>
 <div class="sp-row">
 <div class="sp-box">
-<h5>Resumen operativo en tiempo real</h5>
-<ul class="sp-list">
-<li><span>Mesa 4 · Plato fuerte</span><b>En preparación</b></li>
-<li><span>Mesa 2 · Postres y bebidas</span><b>Entregado</b></li>
-<li><span>Mesa 7 · Cuenta solicitada</span><b class="alert">Por cobrar</b></li>
-<li><span>Mesa 1 · Entrada servida</span><b>En consumo</b></li>
-</ul>
+<h5>Rendimiento semanal de ventas</h5>
+<div class="sp-bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:74%"></i></div>
 </div>
 <div class="sp-box">
-<h5>Alerta de inventario crítico</h5>
-<ul class="sp-list">
-<li><span>Lomo de res (kg)</span><b class="alert">4.2 kg restantes</b></li>
-<li><span>Queso mozzarella</span><b>12.5 kg</b></li>
-<li><span>Salsa de la casa</span><b>8 botellas</b></li>
-<li><span>Papas rústicas</span><b class="alert">3 bolsas</b></li>
-</ul>
+<h5>Plano y estado de mesas</h5>
+<div class="sp-tables"><i class="t-o">1</i><i class="t-l">2</i><i class="t-o">3</i><i class="t-r">4</i><i class="t-l">5</i><i class="t-o">6</i><i class="t-o">7</i><i class="t-l">8</i></div>
+</div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Flujo de comandas activas</h5>
+<div class="sp-ord">Mesa 4 · Platos fuertes<b class="w">En preparación</b></div>
+<div class="sp-ord">Mesa 2 · Postres y café<b class="done">Entregado</b></div>
+<div class="sp-ord">Mesa 7 · Cuenta solicitada<b class="w">Por cobrar</b></div>
+</div>
+<div class="sp-box sp-inv">
+<h5>Control de inventario mínimo</h5>
+<div>Lomo fino de res<span><i style="width:75%"></i></span></div>
+<div class="low">Queso mozzarella (Alerta)<span><i style="width:18%"></i></span></div>
+<div>Papas a la francesa<span><i style="width:85%"></i></span></div>
 </div>
 </div>
 </div>
 <div class="sp-features">
-<span class="sp-pill-feat">Gestión de usuarios y permisos</span>
+<span class="sp-pill-feat">Gestión de roles y permisos</span>
+<span class="sp-pill-feat">Histórico de ventas</span>
 <span class="sp-pill-feat">Auditoría de cortes de caja</span>
-<span class="sp-pill-feat">Configuración del menú y precios</span>
-<span class="sp-pill-feat">Histórico de ventas por rango</span>
+<span class="sp-pill-feat">Control de catálogo y precios</span>
 </div>
 </div>
 
-<!-- PANTALLA 2: APP MESERO -->
+<!-- PANTALLA 2: APP MESERO (TERMINAL MÓVIL COMANDAS) -->
 <div class="screen-panel" id="screen-waiter">
-<div class="sp-header">
-<div class="sp-title">
-App Móvil · Toma de Comandas
-</div>
+<div class="sp-dbar">
+<span></span><span></span><span></span>
+<em>SIGRES Móvil · Toma de Comandas en Mesa</em>
 <span class="sp-badge">Rol: Mesero de Sala</span>
 </div>
-<div class="sp-grid">
+<div class="sp-body">
 <div class="sp-kpis">
-<div class="sp-kpi"><small>Mesa seleccionada</small><strong>Mesa #03 (4 pax)</strong></div>
-<div class="sp-kpi"><small>Mesero asignado</small><strong>Turno Tarde</strong></div>
+<div class="sp-kpi"><small>Mesa en atención</small><strong>Mesa #03 (4 pax)</strong></div>
 <div class="sp-kpi"><small>Comanda activa</small><strong>#CMD-108</strong></div>
+<div class="sp-kpi"><small>Tiempo de servicio</small><strong>11 min</strong></div>
 </div>
 <div class="sp-row">
 <div class="sp-box">
-<h5>Platos agregados al pedido</h5>
-<ul class="sp-list">
-<li><span>2x Hamburguesa Clásica (Término medio)</span><b>Listo</b></li>
-<li><span>1x Pizza Artesanal 4 Quesos</span><b>En horno</b></li>
-<li><span>3x Jugo natural en agua</span><b>Servido</b></li>
-<li><span>1x Porción papas adicionales</span><b>Pendiente</b></li>
-</ul>
+<h5>Platos y bebidas agregados a la mesa</h5>
+<div class="sp-ord">2x Hamburguesa Especial (Término medio)<b class="done">En cocina</b></div>
+<div class="sp-ord">1x Pizza 4 Quesos (Sin orégano)<b class="w">En horno</b></div>
+<div class="sp-ord">3x Jugo natural de maracuyá<b class="done">Entregado</b></div>
+<div class="sp-ord">1x Porción papas rústicas<b class="w">Pendiente</b></div>
 </div>
 <div class="sp-box">
-<h5>Acciones de servicio en mesa</h5>
-<ul class="sp-list">
-<li><span>Enviar orden a cocina</span><b>1 clic inmediato</b></li>
-<li><span>Añadir notas especiales (sin cebolla)</span><b>Habilitado</b></li>
-<li><span>Dividir cuenta por persona</span><b>Configurado</b></li>
-<li><span>Notificación sonora de cocina</span><b>Activa</b></li>
-</ul>
+<h5>Acciones rápidas del mesero</h5>
+<div class="sp-ord">Enviar orden a cocina<b class="done">1 Clic instantáneo</b></div>
+<div class="sp-ord">Notas especiales a chef<b class="done">Habilitadas</b></div>
+<div class="sp-ord">Avisos sonoros de cocina<b class="w">Activos</b></div>
+<div class="sp-ord">Dividir cuenta por persona<b class="done">Disponible</b></div>
+</div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Estado del turno de meseros</h5>
+<div class="sp-tables"><i class="t-o">M3</i><i class="t-l">M4</i><i class="t-o">M7</i><i class="t-l">M9</i></div>
+</div>
+<div class="sp-box">
+<h5>Disponibilidad de platos hoy</h5>
+<div class="sp-ord">Cortes de carne especiales<b class="done">Disponible</b></div>
+<div class="sp-ord">Postre tres leches<b class="w">Últimas 2 porciones</b></div>
 </div>
 </div>
 </div>
 <div class="sp-features">
-<span class="sp-pill-feat">Despacho sin papeles</span>
-<span class="sp-pill-feat">Menos tiempo de espera</span>
-<span class="sp-pill-feat">Cero errores de pedido</span>
-<span class="sp-pill-feat">Sincronización instantánea</span>
+<span class="sp-pill-feat">Cero uso de papel o comandas extraviadas</span>
+<span class="sp-pill-feat">Despacho en tiempo real a cocina</span>
+<span class="sp-pill-feat">Menor margen de error</span>
+<span class="sp-pill-feat">Mayor rotación de mesas</span>
 </div>
 </div>
 
-<!-- PANTALLA 3: INTERFAZ CAJA -->
+<!-- PANTALLA 3: INTERFAZ CAJA (TERMINAL DE COBRO) -->
 <div class="screen-panel" id="screen-cashier">
-<div class="sp-header">
-<div class="sp-title">
-Terminal de Facturación y Caja
-</div>
+<div class="sp-dbar">
+<span></span><span></span><span></span>
+<em>SIGRES Caja · Facturación y Cierre</em>
 <span class="sp-badge">Rol: Cajero / Facturación</span>
 </div>
-<div class="sp-grid">
+<div class="sp-body">
 <div class="sp-kpis">
-<div class="sp-kpi"><small>Caja actual</small><strong>Caja Principal #01</strong></div>
-<div class="sp-kpi"><small>Total por cobrar</small><strong>$ 148.500</strong></div>
-<div class="sp-kpi"><small>Mesa a liquidar</small><strong>Mesa #06</strong></div>
+<div class="sp-kpi"><small>Caja registradora activa</small><strong>Caja Principal #01</strong></div>
+<div class="sp-kpi"><small>Mesa a liquidar</small><strong>Mesa #06 (Total)</strong></div>
+<div class="sp-kpi"><small>Total acumulado turno</small><strong>$ 1.840.000</strong></div>
 </div>
 <div class="sp-row">
 <div class="sp-box">
-<h5>Desglose de consumo y cálculo automático</h5>
-<ul class="sp-list">
-<li><span>Subtotal consumido</span><b>$ 135.000</b></li>
-<li><span>Propina sugerida (10%)</span><b>$ 13.500</b></li>
-<li><span>Impuesto al consumo</span><b>Incluido</b></li>
-<li><span>Total definitivo a pagar</span><b class="alert">$ 148.500</b></li>
-</ul>
+<h5>Liquidación automatizada de cuenta</h5>
+<div class="sp-ord">Subtotal consumos mesa 6<strong>$ 135.000</strong></div>
+<div class="sp-ord">Propina sugerida voluntaria (10%)<strong>$ 13.500</strong></div>
+<div class="sp-ord">Impuesto al consumo (8%)<b class="done">Incluido</b></div>
+<div class="sp-ord" style="border-top:1px dashed var(--bd);margin-top:4px;padding-top:6px"><strong style="color:var(--tx)">TOTAL NETO A COBRAR</strong><b class="w" style="font-size:.9rem">$ 148.500</b></div>
 </div>
 <div class="sp-box">
-<h5>Métodos de pago admitidos</h5>
-<ul class="sp-list">
-<li><span>Efectivo recibido</span><b>Calcula cambio</b></li>
-<li><span>Datafono / Tarjetas</span><b>Voucher asociado</b></li>
-<li><span>Transferencia / QR Bancario</span><b>Verificado</b></li>
-<li><span>Cierre y liberación de mesa</span><b>Automático</b></li>
-</ul>
+<h5>Forma de pago seleccionada</h5>
+<div class="sp-pay">
+<div class="sp-pay-btn on">Efectivo</div>
+<div class="sp-pay-btn">Datafono</div>
+<div class="sp-pay-btn">QR Bancario</div>
+</div>
+<div style="margin-top:10px" class="sp-ord">Efectivo recibido: $ 150.000<b class="done">Cambio: $ 1.500</b></div>
+<div class="sp-ord">Estado de comprobante<b class="done">Listo para imprimir</b></div>
+<div class="sp-ord">Mesa tras el cobro<b class="done">Libera automático</b></div>
+</div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Cuentas abiertas pendientes de pago</h5>
+<div class="sp-ord">Mesa 1 · Subtotal $ 84.000<b class="w">Consumiendo</b></div>
+<div class="sp-ord">Mesa 6 · Subtotal $ 148.500<b class="w">Cobro en curso</b></div>
+</div>
+<div class="sp-box">
+<h5>Cuadre de caja diario</h5>
+<div class="sp-ord">Efectivo en gaveta<b class="done">Cuadrado</b></div>
+<div class="sp-ord">Transacciones datafono<b class="done">9 aprobadas</b></div>
 </div>
 </div>
 </div>
 <div class="sp-features">
-<span class="sp-pill-feat">Cierre de cuentas ágil</span>
-<span class="sp-pill-feat">Cuadre de caja exacto</span>
-<span class="sp-pill-feat">Reporte de pagos por método</span>
-<span class="sp-pill-feat">Liberación automática de mesas</span>
+<span class="sp-pill-feat">Cálculo matemático exacto</span>
+<span class="sp-pill-feat">Múltiples métodos de pago simultáneos</span>
+<span class="sp-pill-feat">Cierre de caja sin inconsistencias</span>
+<span class="sp-pill-feat">Trazabilidad fiscal</span>
 </div>
 </div>
 
-<!-- PANTALLA 4: CLIENTE QR -->
+<!-- PANTALLA 4: CLIENTE QR (MENÚ WEB MÓVIL) -->
 <div class="screen-panel" id="screen-qr">
-<div class="sp-header">
-<div class="sp-title">
-Menú Digital Interactivo para Clientes
+<div class="sp-dbar">
+<span></span><span></span><span></span>
+<em>SIGRES Menú Digital QR · Vista Comensal</em>
+<span class="sp-badge">Acceso Cliente: Escaneo QR</span>
 </div>
-<span class="sp-badge">Acceso Comensal: Código QR</span>
-</div>
-<div class="sp-grid">
+<div class="sp-body">
 <div class="sp-kpis">
-<div class="sp-kpi"><small>Mesa detectada</small><strong>Mesa #05</strong></div>
-<div class="sp-kpi"><small>Estado de comanda</small><strong>En preparación</strong></div>
-<div class="sp-kpi"><small>Tiempo aprox. cocina</small><strong>8 a 10 min</strong></div>
+<div class="sp-kpi"><small>Mesa vinculada</small><strong>Mesa #05 Terraza</strong></div>
+<div class="sp-kpi"><small>Estado de preparación</small><strong>En cocina</strong></div>
+<div class="sp-kpi"><small>Tiempo aprox. entrega</small><strong>8 - 10 min</strong></div>
 </div>
 <div class="sp-row">
 <div class="sp-box">
-<h5>Tu mesa en vivo (Consulta transparente)</h5>
-<ul class="sp-list">
-<li><span>Entrada: Nachos con guacamole</span><b>Servido</b></li>
-<li><span>Platos principales (2)</span><b>En cocina</b></li>
-<li><span>Bebidas refrescantes</span><b>Servido</b></li>
-<li><span>Total acumulado hasta el momento</span><b>$ 64.000</b></li>
-</ul>
+<h5>Detalle del pedido en tiempo real</h5>
+<div class="sp-ord">Entrada: Nachos con guacamole<b class="done">Servido en mesa</b></div>
+<div class="sp-ord">2x Costillitas BBQ horneadas<b class="w">En preparación</b></div>
+<div class="sp-ord">2x Limonada de coco fresca<b class="done">Servido en mesa</b></div>
+<div class="sp-ord" style="border-top:1px dashed var(--bd);margin-top:4px"><strong style="color:var(--tx)">Consumo total actual</strong><b class="done" style="font-size:.85rem">$ 92.000</b></div>
 </div>
 <div class="sp-box">
-<h5>Ventajas para el cliente</h5>
-<ul class="sp-list">
-<li><span>Sin necesidad de descargar apps</span><b>100% web móvil</b></li>
-<li><span>Precios claros y actualizados</span><b>Sin sorpresas</b></li>
-<li><span>Fotos y alérgenos visibles</span><b>Detallado</b></li>
-<li><span>Orden segura registrada por mesero</span><b>Sin confusiones</b></li>
-</ul>
+<h5>Experiencia para el comensal</h5>
+<div class="sp-ord">Descarga de apps<b class="done">No requerida (100% Web)</b></div>
+<div class="sp-ord">Precios y fotos de menú<b class="done">Siempre actualizados</b></div>
+<div class="sp-ord">Toma de pedidos en mesa<b class="done">Registra el mesero</b></div>
+<div class="sp-ord">Transparencia de cuenta<b class="done">Control en vivo</b></div>
+</div>
+</div>
+<div class="sp-row">
+<div class="sp-box">
+<h5>Sugerencias del chef en carta digital</h5>
+<div class="sp-ord">Postre: Volcán de chocolate<b class="done">Recomendado</b></div>
+<div class="sp-ord">Coctel de bienvenida<b class="done">Opción disponible</b></div>
+</div>
+<div class="sp-box">
+<h5>Beneficio directo para tu restaurante</h5>
+<div class="sp-ord">Ansiedad de los clientes<b class="done">Reducida al mínimo</b></div>
+<div class="sp-ord">Percepción de tecnología<b class="done">Moderna y premium</b></div>
 </div>
 </div>
 </div>
 <div class="sp-features">
-<span class="sp-pill-feat">Transparencia en el consumo</span>
-<span class="sp-pill-feat">Experiencia moderna de atención</span>
-<span class="sp-pill-feat">Menos ansiedad de espera</span>
-<span class="sp-pill-feat">Autonomía para el comensal</span>
+<span class="sp-pill-feat">Acceso universal mediante cámara móvil</span>
+<span class="sp-pill-feat">Menú visual atractivo</span>
+<span class="sp-pill-feat">Seguimiento en directo del pedido</span>
+<span class="sp-pill-feat">Sin errores de auto-pedido</span>
 </div>
 </div>
 </div>
